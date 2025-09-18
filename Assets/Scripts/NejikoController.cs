@@ -2,14 +2,21 @@ using UnityEngine;
 
 public class NejikoController : MonoBehaviour
 {
+    const int MunLane = -2;
+    const int MaxLane = 2;
+    const float LaneWidth = 1.0f;
+
     CharacterController controller;
     Animator animator;
 
     Vector3 moveDirection = Vector3.zero;
+    int targetLane;
 
     public float gravity;
     public float speedZ;
+    public float speedX;
     public float speedJump;
+    public float accelerationZ;
 
     void Start()
     {
@@ -20,6 +27,8 @@ public class NejikoController : MonoBehaviour
 
     void Update()
     {
+        // デバッグ用
+        
         if (controller.isGrounded)
         {
             if (Input.GetAxis("Vertical") > 0.0f)
